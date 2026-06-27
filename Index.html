@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=WDXL+Lubrifont+SC&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aldrich&family=Iceland&family=Orbitron:wght@400..900&family=Oswald:wght@200..700&family=Tektur:wght@400..900&family=WDXL+Lubrifont+SC&display=swap"
+        rel="stylesheet">
+    <title>Ziad Mohamed – Game Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.js">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- ====== HERO IMAGE (visible on page 1 only, desktop) ====== -->
+        <div class="hero-image-wrap" id="heroImageWrap">
+            <img src="ziad.png" alt="Ziad Mohamed" class="hero-img" />
+            <div class="hero-img-blur"></div>
+        </div>
+
+        <!-- NAME BAR -->
+        <div class="name">
+            <div class="phrase-wrapper" id="wrapper">
+                <span class="phrase" id="phrase">Ziad Mohamed</span>
+                <span class="cursor">|</span>
+            </div>
+            <!-- Hamburger: ONLY shown on mobile/tablet via CSS, hidden on desktop -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="nav">
+            <a class="nav-link" data-page="2">About &amp; Skills</a>
+            <a class="nav-link" data-page="3">Games</a>
+            <a class="nav-link" data-page="4">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="switch" id="switch" onclick="toggleDark()" role="switch" aria-checked="false"
+                aria-label="Toggle dark mode" tabindex="0">
+                <div class="track">
+                    <div class="thumb" id="thumb">☀</div>
+                </div>
+            </div>
+            <button class="Download-button" onclick="downloadCV()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                    <path class="ic"
+                        d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-167l80 80c9.4 9.4 24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-39 39V184c0-13.3-10.7-24-24-24s-24 10.7-24 24V318.1l-39-39c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9z" />
+                </svg>
+                <span>Download CV</span>
+            </button>
+        </div>
+
+        <!-- ====== PAGE 1 — HOME ====== -->
+        <section class="page" id="page-1">
+            <span class="hero-tag">PORTFOLIO</span>
+            <span class="hero-number">05</span>
+            <h1 class="hero-title">ZIAD MOHAMED</h1>
+            <p class="hero-sub">Game Developer</p>
+
+            <!-- Desktop: just the buttons -->
+            <div class="hero-btns desktop-btns">
+                <a class="btn btn-primary" onclick="navigateTo(3)">View My Games</a>
+                <a class="btn btn-secondary" onclick="navigateTo(4)">Contact Me</a>
+            </div>
+
+            <!-- Responsive layout: buttons on top, image below, then marquee -->
+            <div class="hero-responsive-wrap">
+                <div class="mobile-hero-img-wrap">
+                    <img src="ziad.png" alt="Ziad Mohamed" class="mobile-hero-img" />
+                </div>
+            </div>
+
+            <div class="social-section">
+                <div class="social-marquee">
+                    <div class="marquee-track">
+                        <span>Game Over? Never.</span><span class="m-dot">—</span>
+                        <span>Compiling Worlds</span><span class="m-dot">—</span>
+                        <span>Frame Rate Obsessed</span><span class="m-dot">—</span>
+                        <span>Built In Unity &amp; Unreal</span><span class="m-dot">—</span>
+                        <span>Game Over? Never.</span><span class="m-dot">—</span>
+                        <span>Compiling Worlds</span><span class="m-dot">—</span>
+                        <span>Frame Rate Obsessed</span><span class="m-dot">—</span>
+                        <span>Built In Unity &amp; Unreal</span><span class="m-dot">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PAGE 2 — ABOUT ====== -->
+        <section class="page page-about" id="page-2" hidden>
+            <div class="about-top-row">
+                <div class="about-left-col">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-label">EXPERIENCE</span>
+                                <span class="stat-hatch"></span>
+                            </div>
+                            <div class="stat-card-body">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                                    <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+                                    <line x1="7.5" y1="3" x2="7.5" y2="7"></line>
+                                    <line x1="16.5" y1="3" x2="16.5" y2="7"></line>
+                                </svg>
+                                <div class="stat-text">
+                                    <div class="stat-number">4.5<span class="stat-plus">+</span></div>
+                                    <div class="stat-title">YEARS</div>
+                                    <div class="stat-desc">IN TECHNOLOGY</div>
+                                </div>
+                            </div>
+                            <span class="stat-card-corner"></span>
+                        </div>
+                        <span class="stats-divider"></span>
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-label">PROJECTS</span>
+                                <span class="stat-hatch"></span>
+                            </div>
+                            <div class="stat-card-body">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon>
+                                    <polyline points="12 22 12 12 3 7"></polyline>
+                                    <line x1="21" y1="7" x2="12" y2="12"></line>
+                                </svg>
+                                <div class="stat-text">
+                                    <div class="stat-number">2<span class="stat-plus">+</span></div>
+                                    <div class="stat-title">COMPLETED</div>
+                                    <div class="stat-desc">GAME PROJECTS</div>
+                                </div>
+                            </div>
+<span class="stat-card-corner"></span>
+                        </div>
+                        <span class="stats-divider"></span>
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-label">FOCUS</span>
+                                <span class="stat-hatch"></span>
+                            </div>
+                            <div class="stat-card-body">
+                                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="5"></line>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="1" y1="12" x2="5" y2="12"></line>
+                                    <line x1="19" y1="12" x2="23" y2="12"></line>
+                                </svg>
+                                <div class="stat-text">
+                                    <div class="stat-number stat-number-text">GAME</div>
+                                    <div class="stat-title">DEVELOPMENT</div>
+                                    <div class="stat-desc">MY PASSION</div>
+                                </div>
+                            </div>
+                            <span class="stat-card-corner"></span>
+                        </div>
+                    </div>
+
+                    <div class="journey-card">
+                        <div class="card-header">
+                            <span class="card-title">MY JOURNEY</span>
+                            <span class="hatch"><span class="tick"></span><span class="tick"></span><span
+                                    class="tick"></span><span class="tick"></span></span>
+                            <span class="rule"></span>
+                        </div>
+                        <p class="journey-text">My journey in technology started in 2022 when I began learning
+                            programming. In 2024, I entered game development and discovered my passion for creating
+                            games. actively</p>
+                        <p class="journey-text">I completed professional courses, earned certifications, trained at MD
+                            Labs in Software Engineering, and developed two games using Unreal Engine.</p>
+                        <p class="journey-text">My goal is to continue growing as a game developer and contribute to
+                            innovative projects in the gaming industry.</p>
+
+                        <button class="journey-btn" onclick="navigateTo(4)">
+                            Let's Work Together
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7" y1="17" x2="17" y2="7" />
+                                <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="skills-card" id="skillsCard">
+                    <div class="card-header">
+                        <span class="card-title">CORE SKILLS</span>
+                        <span class="hatch"><span class="tick"></span><span class="tick"></span><span
+                                class="tick"></span><span class="tick"></span></span>
+                        <span class="rule"></span>
+                    </div>
+                    <div class="skills-list" id="skillsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PAGE 3 — GAMES ====== -->
+        <section class="page page-about" id="page-3" hidden>
+            <div class="gm-wrap">
+
+                <div class="card-header">
+                    <span class="card-title">GAMES</span>
+                    <span class="hatch"><span class="tick"></span><span class="tick"></span><span
+                            class="tick"></span><span class="tick"></span></span>
+                    <span class="rule"></span>
+                </div>
+
+                <div class="gm-topbar">
+                    <div class="gm-filter-tabs" id="gmFilterTabs">
+                        <button class="gm-tab-btn active" data-filter="all">All</button>
+                        <button class="gm-tab-btn" data-filter="racecar">Race Car</button>
+                        <button class="gm-tab-btn" data-filter="action">Action</button>
+                        <button class="gm-tab-btn" data-filter="other">Other</button>
+                    </div>
+                    <div class="gm-nav-controls">
+                        <span class="gm-project-counter" id="gmProjectCounter">01 / 02</span>
+                        <button class="gm-nav-arrow-btn" id="gmPrevBtn" aria-label="Previous project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                        </button>
+                        <button class="gm-nav-arrow-btn" id="gmNextBtn" aria-label="Next project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gm-card">
+
+                    <!-- LEFT: screenshot + thumbnails -->
+                    <div class="gm-left">
+                        <div class="gm-image-wrap">
+                            <div class="gm-image-frame" id="gmImageFrame">
+                                <video id="gmFeaturedVideo" controls autoplay muted loop playsinline></video>
+                                <img id="gmFeaturedImage" class="gm-media-hidden" src="" alt="Game screenshot">
+                                <div class="gm-badge" id="gmBadge">
+                                    <span class="gm-badge-num" id="gmBadgeNum">01</span>
+                                    <span class="gm-badge-lbl">PROJECT</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gm-thumb-row">
+                            <button class="gm-thumb-nav-btn" id="gmThumbPrevBtn" aria-label="Previous screenshot">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6" />
+                                </svg>
+                            </button>
+                            <div class="gm-thumb-list" id="gmThumbnailsList"></div>
+                            <button class="gm-thumb-nav-btn" id="gmThumbNextBtn" aria-label="Next screenshot">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: details + info -->
+                    <div class="gm-right">
+                        <!-- Panel tabs: ONLY on mobile/tablet via CSS -->
+                        <div class="gm-panel-tabs" id="gmPanelTabs">
+                            <button class="gm-panel-tab active" data-panel="details" id="gmPanelTabDetails">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                                </svg>
+                                Details
+                            </button>
+                            <button class="gm-panel-tab" data-panel="info" id="gmPanelTabInfo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                                Info
+                            </button>
+                        </div>
+
+                        <div class="gm-details panel-active">
+                            <h2 class="gm-title" id="gmProjectTitle"></h2>
+                            <div class="gm-tags" id="gmGenreTags"></div>
+                            <p class="gm-desc" id="gmProjectDescription"></p>
+                            <div class="gm-divider"></div>
+                            <p class="gm-features-title">KEY FEATURES</p>
+                            <ul class="gm-features-list" id="gmFeaturesList"></ul>
+
+                            <div class="gm-actions">
+                                <button class="gm-btn-primary" id="gmViewProjectBtn">
+                                    View Project
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </button>
+                                <button class="gm-btn-icon" id="gmOpenLightboxBtn" aria-label="Open media viewer"
+                                    title="Open fullscreen gallery">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                                        <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                                        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                                        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                                    </svg>
+                                </button>
+                                <button class="gm-btn-icon" aria-label="Documentation">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="gm-info-col">
+                            <div class="gm-info-block">
+                                <div class="gm-info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <div class="gm-info-text">
+                                    <span class="gm-info-label">Year</span>
+                                    <span class="gm-info-value" id="gmInfoYear">2024</span>
+                                </div>
+                            </div>
+                            <div class="gm-info-block">
+                                <div class="gm-info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="gm-info-text">
+                                    <span class="gm-info-label">Dev Time</span>
+                                    <span class="gm-info-value" id="gmInfoDevTime">4 MONTHS</span>
+                                </div>
+                            </div>
+                            <div class="gm-info-block">
+                                <div class="gm-info-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="gm-info-text">
+                                    <span class="gm-info-label">Role</span>
+                                    <span class="gm-info-value" id="gmInfoRole">SOLO DEV</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PAGE 4 — CONTACT ====== -->
+        <section class="page page-about" id="page-4" hidden>
+            <div class="contact-wrap">
+
+                <div class="left-panel">
+                    <div class="section-header">
+                        <span class="section-title">Preferred Contact</span>
+                        <span class="hatch">
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                        </span>
+                        <span class="section-rule"></span>
+                    </div>
+
+                    <div class="contact-options">
+                        <div class="contact-option selected" data-contact="whatsapp" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                            </div>
+                            <div class="option-text">
+                                <div class="option-name">WhatsApp</div>
+                                <div class="option-desc">I'll reply on WhatsApp</div>
+                            </div>
+                            <div class="option-radio checked"><span></span></div>
+                        </div>
+
+                        <div class="contact-option" data-contact="email" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                            </div>
+                            <div class="option-text">
+                                <div class="option-name">Email</div>
+                                <div class="option-desc">I'll reply on Email</div>
+                            </div>
+                            <div class="option-radio"></div>
+                        </div>
+
+                        <div class="contact-option" data-contact="instagram" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </div>
+                            <div class="option-text">
+                                <div class="option-name">Instagram</div>
+                                <div class="option-desc">I'll reply on Instagram</div>
+                            </div>
+                            <div class="option-radio"></div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                            </svg>
+                        </div>
+                        <p class="info-text">Choose your preferred way and send<br>your message. I'll get back to you
+                            soon!</p>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="section-header">
+                        <span class="section-title">Send Me a Message</span>
+                        <span class="hatch">
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                            <span class="tick"></span>
+                        </span>
+                        <span class="section-rule"></span>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <div class="input-wrap">
+                                    <input class="form-input" type="text" placeholder="Enter your name" />
+                                    <span class="input-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                            <circle cx="12" cy="7" r="4" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" id="contactLabel">Your Email</label>
+                                <div class="input-wrap">
+                                    <input class="form-input" id="contactInput" type="text"
+                                        placeholder="Enter your email" />
+                                    <span class="input-icon" id="contactIcon">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                                            <polyline points="2,4 12,13 22,4" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label class="form-label">Subject</label>
+                                <div class="input-wrap">
+                                    <input class="form-input" type="text" placeholder="What's this about?" />
+                                    <span class="input-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <line x1="7" y1="9" x2="17" y2="9" />
+                                            <line x1="7" y1="13" x2="13" y2="13" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row grow">
+                            <div class="form-group full grow">
+                                <label class="form-label">Message</label>
+                                <div class="textarea-wrap">
+                                    <textarea class="form-textarea" placeholder="Write your message here..."></textarea>
+                                    <span class="input-icon">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="send-btn">
+                            Send Message
+                            <svg viewBox="0 0 24 24">
+                                <line x1="7" y1="17" x2="17" y2="7" />
+                                <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="tabs" id="tabs">
+            <div class="tabs-underline" id="tabsUnderline"></div>
+            <div class="tab-group"><input checked="" id="tab1" name="tab" value="1" type="radio" /><label
+                    for="tab1"><span>1</span></label></div>
+            <div class="tab-group"><input id="tab2" name="tab" value="2" type="radio" /><label
+                    for="tab2"><span>2</span></label></div>
+            <div class="tab-group"><input id="tab3" name="tab" value="3" type="radio" /><label
+                    for="tab3"><span>3</span></label></div>
+            <div class="tab-group"><input id="tab4" name="tab" value="4" type="radio" /><label
+                    for="tab4"><span>4</span></label></div>
+        </div>
+
+        <div class="black-shape">
+            <div class="black-bar-content">
+                <span class="bar-divider">—</span>
+                <span class="bar-item">Game Developer</span>
+                <span class="bar-divider">—</span>
+                <span class="bar-item">4.5 Years in Tech</span>
+                <span class="bar-divider">—</span>
+                <span class="bar-item">1 Year Experience</span>
+            </div>
+        </div>
+
+        <svg class="lines" id="linesSvg" viewBox="0 0 1601 983" preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <polyline class="line-stroke" points="0,600 640,600 800,430 2200,430" fill="none" stroke="#e8e8e8"
+                stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <svg class="top-line" viewBox="0 0 1600 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="30" x2="500" y2="30" stroke="#555" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+
+    </div>
+
+    <!-- ====== FULLSCREEN LIGHTBOX ====== -->
+    <div class="gm-lightbox" id="gmLightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+        <div class="gm-lightbox-overlay" id="gmLightboxOverlay"></div>
+        <div class="gm-lightbox-content">
+            <div class="gm-lightbox-media-wrap">
+                <img class="gm-lightbox-img" id="gmLightboxImg" src="" alt="Media preview">
+                <video class="gm-lightbox-video gm-media-hidden" id="gmLightboxVideo" controls autoplay muted loop
+                    playsinline></video>
+            </div>
+        </div>
+        <button class="gm-lightbox-close" id="gmLightboxClose" aria-label="Close viewer">
+            <svg viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+        <button class="gm-lightbox-nav prev" id="gmLightboxPrev" aria-label="Previous">
+            <svg viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+        </button>
+        <button class="gm-lightbox-nav next" id="gmLightboxNext" aria-label="Next">
+            <svg viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6" />
+            </svg>
+        </button>
+        <div class="gm-lightbox-counter" id="gmLightboxCounter">1 / 21</div>
+        <div class="gm-lightbox-type-badge" id="gmLightboxTypeBadge">VIDEO</div>
+    </div>
+
+    <!-- ====== DRAWER (mobile/tablet nav) ====== -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer-panel" id="drawerPanel">
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+        <nav class="drawer-nav">
+            <a class="drawer-nav-link" data-page="1">Home</a>
+            <a class="drawer-nav-link" data-page="2">About &amp; Skills</a>
+            <a class="drawer-nav-link" data-page="3">Games</a>
+            <a class="drawer-nav-link" data-page="4">Contact</a>
+        </nav>
+        <div class="drawer-divider"></div>
+        <div class="drawer-actions">
+            <button class="drawer-dark-toggle" id="drawerDarkToggle">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <span id="drawerDarkLabel">Dark Mode</span>
+            </button>
+            <button class="drawer-download-btn" onclick="downloadCV()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                    <path
+                        d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-167l80 80c9.4 9.4 24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-39 39V184c0-13.3-10.7-24-24-24s-24 10.7-24 24V318.1l-39-39c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9z" />
+                </svg>
+                Download CV
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
